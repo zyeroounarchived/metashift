@@ -41,6 +41,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:90;padding-top:env(safe-area-ins
 header{min-height:90vh;display:flex;align-items:center;padding:8rem 0 5rem;border-bottom:1px solid var(--line)}
 h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(84px,20vw,260px);line-height:.86;margin:1rem 0 1.4rem;letter-spacing:-.01em}
 h1 .sh{background:linear-gradient(to top,var(--red2),var(--red1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.period.reveal{display:inline-block;opacity:0;animation:period-in .45s ease-out forwards}
+@keyframes period-in{to{opacity:1}}
 .cur{display:inline-block;width:.06em;height:.7em;background:var(--acc);margin-left:.05em;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
 .abs{max-width:36rem;border-top:1px solid var(--acc);padding-top:1.2rem;margin:1.6rem auto 2.4rem}
@@ -72,10 +74,12 @@ footer .w{display:flex;flex-direction:column;align-items:center}
 .logos{display:flex;align-items:center;gap:1.2rem;background:#f5f4f0;padding:.7rem 1.1rem;border-radius:8px;width:max-content;max-width:100%;margin:0 auto 1.4rem}
 .logos img{height:46px;width:auto;display:block}
 .logos img:first-child{height:58px}
+.nv .links a,.cat a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.25em;transition:color .25s,text-decoration-color .25s}
+.nv .links a:hover,.nv .links a:focus-visible,.cat a:hover,.cat a:focus-visible{text-decoration-color:currentColor}
 .cat a:hover{color:var(--acc)}
 header,section,footer{text-align:center}
 header .w{width:100%}
-@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+@media(prefers-reduced-motion:reduce){.cur,.period.reveal{animation:none}.period.reveal{opacity:1}.nv .links a,.cat a{transition:none}}
 @media(pointer:coarse){#ring{display:none}}
 </style>
 </head>
@@ -89,7 +93,7 @@ header .w{width:100%}
 
 <header id="top"><div class="w hgrid"><div class="hl">
   <p class="label hf">Nethra, the student research club · ITM Skills University</p>
-  <h1 aria-label="Metashift"><span id="ty">meta<span class="sh">shift</span></span><span class="cur" aria-hidden="true"></span></h1>
+  <h1 aria-label="Metashift."><span id="ty">meta<span class="sh">shift</span><span class="period">.</span></span><span class="cur" aria-hidden="true"></span></h1>
   <p class="label hf">Issue 1 · January 2027 · Metaverse and society</p>
   <div class="abs hf"><p class="label" style="margin:0">Abstract</p><p>Metashift is the Nethra Research Club’s first magazine. It looks at mixed reality and the metaverse: how they change the way we connect, learn, work and spend, and who owns the data they collect.</p></div>
   <div class="row hf"><a class="btn red" href="#submit">Submit an article</a><a class="btn" href="#about">About the magazine</a></div>
@@ -176,9 +180,9 @@ try{localStorage.setItem('ms-theme',n)}catch(e){}});
 var bar=document.getElementById('bar');
 addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 if(rm)return;
-var ty=document.getElementById('ty'),full='metashift',i=0;
+var ty=document.getElementById('ty'),full='metashift.',i=0;
 ty.innerHTML='';
-var t=setInterval(function(){i++;var x=full.slice(0,i);ty.innerHTML=x.slice(0,4)+(i>4?'<span class="sh">'+x.slice(4)+'</span>':'');if(i>=full.length)clearInterval(t)},110);
+var t=setInterval(function(){i++;var x=full.slice(0,i),word=i>=full.length?x.slice(0,-1):x;ty.innerHTML=word.slice(0,4)+(i>4?'<span class="sh">'+word.slice(4)+'</span>':'')+(i>=full.length?'<span class="period reveal">.</span>':'');if(i>=full.length)clearInterval(t)},110);
 if(!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);
 var L=null;
@@ -200,6 +204,7 @@ gsap.utils.toArray('section').forEach(function(sec){
   gsap.from(sec.querySelectorAll('.rv'),{y:26,opacity:0,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:sec,start:'top 75%'}});
 });
 gsap.from('.tl li',{opacity:0,x:-14,duration:.6,stagger:.05,ease:'power2.out',scrollTrigger:{trigger:'.tl',start:'top 80%'}});
+gsap.from('footer .w',{y:18,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 85%'}});
 if(matchMedia('(pointer:fine)').matches){
   r.classList.add('eye');
   var rg=document.getElementById('ring'),qx=gsap.quickTo(rg,'x',{duration:.25}),qy=gsap.quickTo(rg,'y',{duration:.25}),ir=document.getElementById('iris'),pu=document.getElementById('pup'),px=0,py=0,tm;
